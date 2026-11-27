@@ -1,0 +1,112 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R4
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX1017FWN3-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 192.168.17.2 255.255.255.0
+!
+interface Serial0/0/1
+ ip address 192.168.19.1 255.255.255.0
+!
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/2/0
+ ip address 192.168.21.2 255.255.255.0
+!
+interface Serial0/2/1
+ ip address 192.168.22.2 255.255.255.0
+ clock rate 2000000
+!
+interface Serial0/3/0
+ ip address 192.168.15.2 255.255.255.0
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 192.168.10.0 255.255.255.0 192.168.15.1 
+ip route 192.168.11.0 255.255.255.0 192.168.17.1 
+ip route 192.168.13.0 255.255.255.0 192.168.19.2 
+ip route 192.168.12.0 255.255.255.0 192.168.21.1 
+ip route 192.168.14.0 255.255.255.0 192.168.22.1 
+ip route 192.168.25.0 255.255.255.0 192.168.22.1 
+ip route 192.168.26.0 255.255.255.0 192.168.22.1 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
